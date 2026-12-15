@@ -26,6 +26,18 @@ jobs:
           B="[![PRs merged](https://img.shields.io/badge/PRs_merged-$P-blueviolet?style=for-the-badge&logo=github)]($PLINK) [![Issues resolved](https://img.shields.io/badge/issues_resolved-$I-success?style=for-the-badge&logo=github)]($ILINK)"
           perl -0pi -e "s|<!--SCORE-->.*?<!--/SCORE-->|<!--SCORE-->\n$B\n<!--/SCORE-->|s" profile/README.md
 
+          # Milan Tripkovic=37648, Dusan Stojkovic=37052
+          PW_IDS="37648 37052"
+          SUBS=$(for id in $PW_IDS; do printf '&submitter=%s' "$id"; done)
+          API="https://patchwork.sourceware.org/api/patches/?project=gcc&state=committed&archived=&per_page=100$SUBS"
+          G=0; page=1
+          while n=$(curl -sf "$API&page=$page" | jq length); do
+            G=$((G+n)); [ "$n" -lt 100 ] && break; page=$((page+1))
+          done
+          echo "GCC patches: $G"
+          GB="[![GCC patches committed](https://img.shields.io/badge/GCC_patches_committed-$G-0F5FA6?style=for-the-badge&logo=gnu)]($API)"
+          perl -0pi -e "s|<!--GCC-->.*?<!--/GCC-->|<!--GCC-->\n$GB\n<!--/GCC-->|s" profile/README.md
+
           git config user.name "score-bot"
           git config user.email "score-bot@users.noreply.github.com"
           git commit -am "Update score: $P PRs, $I issues" || exit 0
