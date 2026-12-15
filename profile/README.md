@@ -6,5 +6,5 @@
 # RT-RK Contribution to [GCC](https://github.com/gcc-mirror/gcc/tree/trunk)
 
 <!--GCC-->
-[![GCC commits](https://img.shields.io/badge/GCC_commits-28-0F5FA6?style=for-the-badge&logo=gnu)](https://github.com/gcc-mirror/gcc/commits/master)
+[![GCC commits](https://img.shields.io/badge/GCC_commits-40-0F5FA6?style=for-the-badge&logo=gnu)](https://github.com/gcc-mirror/gcc/commits/master)
 <!--/GCC-->
