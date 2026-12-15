@@ -6,4 +6,5 @@
 # RT-RK Contribution to [RISC-V GCC](https://github.com/gcc-mirror/gcc/tree/trunk)
 
 <!--GCC-->
+[![GCC patches committed](https://img.shields.io/badge/GCC_patches_committed-10-0F5FA6?style=for-the-badge&logo=gnu)](https://patchwork.sourceware.org/api/patches/?project=gcc&state=committed&archived=&per_page=100&submitter=37648&submitter=37052)
 <!--/GCC-->
