@@ -9,19 +9,19 @@
 [![GCC commits](https://img.shields.io/badge/GCC_commits-29-0F5FA6?style=for-the-badge&logo=gnu)](https://github.com/gcc-mirror/gcc/commits/master)
 <!--/GCC-->
 
-# RT-RK Contribution to [QEMU](https://github.com/qemu/qemu)
+# RT-RK Contributions to [QEMU](https://github.com/qemu/qemu)
 
 <!--QEMU-->
 [![QEMU commits](https://img.shields.io/badge/QEMU_commits-61-FF6600?style=for-the-badge&logo=qemu)](https://github.com/qemu/qemu)
 <!--/QEMU-->
 
-# RT-RK Contribution to [Linux](https://github.com/torvalds/linux)
+# RT-RK Contributions to [Linux](https://github.com/torvalds/linux)
 
 <!--LINUX-->
 [![Linux commits](https://img.shields.io/badge/Linux_commits-3-FCC624?style=for-the-badge&logo=linux)](https://github.com/torvalds/linux)
 <!--/LINUX-->
 
-# RT-RK Contribution to [Xen](https://github.com/xen-project/xen)
+# RT-RK Contributions to [Xen](https://github.com/xen-project/xen)
 
 <!--XEN-->
 [![Xen commits](https://img.shields.io/badge/Xen_commits-2-E31E24?style=for-the-badge&logo=xen)](https://github.com/xen-project/xen)
