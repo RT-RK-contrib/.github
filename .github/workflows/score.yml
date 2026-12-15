@@ -1,0 +1,32 @@
+name: Update score
+on:
+  schedule: [{ cron: '17 3 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          USERS="MilanTripkovic02 SrdjanVujadinovicRTRK NemanjaTrifunovicRTRK VukPavicRTRK PetarResetarRTRK MarijanaCelicRTRK LukaRadovicRTRK"
+          MEMBERS="($(for u in $USERS; do printf 'assignee:%s OR ' "$u"; done | sed 's/ OR $//'))"
+          AUTHORS="($(for u in $USERS; do printf 'author:%s OR ' "$u"; done | sed 's/ OR $//'))"
+
+          I=$(gh api -X GET search/issues -f advanced_search=true -f q="org:eclipse-score is:issue state:closed $MEMBERS" --jq .total_count)
+          P=$(gh api -X GET search/issues -f advanced_search=true -f q="org:eclipse-score is:pr is:merged $AUTHORS" --jq .total_count)
+          echo "Issues: $I  PRs: $P"
+
+          ILINK="https://github.com/issues?q=$(jq -rn --arg q "org:eclipse-score is:issue state:closed $MEMBERS" '$q|@uri')"
+          PLINK="https://github.com/pulls?q=$(jq -rn --arg q "org:eclipse-score is:pr is:merged $AUTHORS" '$q|@uri')"
+
+          B="[![PRs merged](https://img.shields.io/badge/PRs_merged-$P-blueviolet?style=for-the-badge&logo=github)]($PLINK) [![Issues resolved](https://img.shields.io/badge/issues_resolved-$I-success?style=for-the-badge&logo=github)]($ILINK)"
+          perl -0pi -e "s|<!--SCORE-->.*?<!--/SCORE-->|<!--SCORE-->\n$B\n<!--/SCORE-->|s" profile/README.md
+
+          git config user.name "score-bot"
+          git config user.email "score-bot@users.noreply.github.com"
+          git commit -am "Update score: $P PRs, $I issues" || exit 0
+          git push
