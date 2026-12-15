@@ -26,8 +26,7 @@ jobs:
           B="[![PRs merged](https://img.shields.io/badge/PRs_merged-$P-blueviolet?style=for-the-badge&logo=github)]($PLINK) [![Issues resolved](https://img.shields.io/badge/issues_resolved-$I-success?style=for-the-badge&logo=github)]($ILINK)"
           perl -0pi -e "s|<!--SCORE-->.*?<!--/SCORE-->|<!--SCORE-->\n$B\n<!--/SCORE-->|s" profile/README.md
 
-                    GCC_AUTHORS=("Milan Tripkovic" "Dusan Stojkovic" "Jovan Vukic" "Dragan Mladjenovic" "dragan.mladjenovic" "Petar Jovanovic" "Oliver Kozul")
-          G=0
+          GCC_AUTHORS=("Milan Tripkovic" "Dusan Stojkovic" "Jovan Vukic" "Dragan Mladjenovic" "Petar Jovanovic" "Oliver Kozul")          G=0
           for a in "${GCC_AUTHORS[@]}"; do
             n=$(gh api -X GET search/commits -f q="repo:gcc-mirror/gcc author-name:\"$a\"" --jq .total_count)
             echo "GCC $a: $n"
