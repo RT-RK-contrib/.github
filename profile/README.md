@@ -6,7 +6,7 @@
 # RT-RK Contributions to [GCC](https://github.com/gcc-mirror/gcc/tree/trunk)
 
 <!--GCC-->
-[![GCC commits](https://img.shields.io/badge/GCC_commits-29-0F5FA6?style=for-the-badge&logo=gnu)](https://github.com/gcc-mirror/gcc/commits/master)
+[![GCC commits](https://img.shields.io/badge/GCC_commits-22-0F5FA6?style=for-the-badge&logo=gnu)](https://github.com/gcc-mirror/gcc)
 <!--/GCC-->
 
 # RT-RK Contributions to [QEMU](https://github.com/qemu/qemu)
