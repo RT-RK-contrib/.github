@@ -26,40 +26,34 @@ jobs:
           B="[![PRs merged](https://img.shields.io/badge/PRs_merged-$P-blueviolet?style=for-the-badge&logo=github)]($PLINK) [![Issues resolved](https://img.shields.io/badge/issues_resolved-$I-success?style=for-the-badge&logo=github)]($ILINK)"
           perl -0pi -e "s|<!--SCORE-->.*?<!--/SCORE-->|<!--SCORE-->\n$B\n<!--/SCORE-->|s" profile/README.md
 
-          GCC_AUTHORS=("Milan Tripkovic" "Dusan Stojkovic" "Jovan Vukic" "Dragan Mladjenovic" "Petar Jovanovic" "Oliver Kozul")          G=0
-          for a in "${GCC_AUTHORS[@]}"; do
-            n=$(gh api -X GET search/commits -f q="repo:gcc-mirror/gcc author-name:\"$a\"" --jq .total_count)
-            echo "GCC $a: $n"
-            G=$((G+n)); sleep 3
-          done
-          GLINK="https://github.com/gcc-mirror/gcc/commits/master"
-          GB="[![GCC commits](https://img.shields.io/badge/GCC_commits-$G-0F5FA6?style=for-the-badge&logo=gnu)]($GLINK)"
-          perl -0pi -e "s|<!--GCC-->.*?<!--/GCC-->|<!--GCC-->\n$GB\n<!--/GCC-->|s" profile/README.md
-
-          count() {  # count <repo> <email> <email> ...
-            local repo=$1; shift; : > c.tmp
-            for e in "$@"; do
-              n=$(gh api -X GET search/commits -f q="repo:$repo author-email:$e" -f per_page=100 --paginate --jq '.items[].sha' | tee -a c.tmp | wc -l)
-              echo "$repo $e: $n" >&2
-              sleep 3
-            done
-            sort -u c.tmp | wc -l; rm -f c.tmp
+          rtrk() {  # rtrk <github-repo>
+            local dir="/tmp/$(basename "$1")"
+            git clone -q --bare --filter=tree:0 --single-branch "https://github.com/$1.git" "$dir"
+            echo "== $1" >&2
+            git -C "$dir" log -i --author='@rt-rk\.com>' --format='%ae' | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn >&2
+            git -C "$dir" log -i --author='@rt-rk\.com>' --format='%H' | wc -l
           }
 
+          # --- GCC ---
+          G=$(rtrk gcc-mirror/gcc)
+          echo "GCC ukupno: $G"
+          GB="[![GCC commits](https://img.shields.io/badge/GCC_commits-$G-0F5FA6?style=for-the-badge&logo=gnu)](https://github.com/gcc-mirror/gcc)"
+          perl -0pi -e "s|<!--GCC-->.*?<!--/GCC-->|<!--GCC-->\n$GB\n<!--/GCC-->|s" profile/README.md
+
           # --- QEMU ---
-          Q=$(count qemu/qemu Filip.Bozuta@rt-rk.com Mateja.Marjanovic@rt-rk.com mateja.marjanovic@rt-rk.com Milos.Stojanovic@rt-rk.com stefan.brankovic@rt-rk.com Lena.Djokic@rt-rk.com dejan.jovicevic@rt-rk.com petar.jovanovic@rt-rk.com)
+          Q=$(rtrk qemu/qemu)
           echo "QEMU ukupno: $Q"
           QB="[![QEMU commits](https://img.shields.io/badge/QEMU_commits-$Q-FF6600?style=for-the-badge&logo=qemu)](https://github.com/qemu/qemu)"
           perl -0pi -e "s|<!--QEMU-->.*?<!--/QEMU-->|<!--QEMU-->\n$QB\n<!--/QEMU-->|s" profile/README.md
 
           # --- Linux ---
-          L=$(count torvalds/linux jurica.vukadin@rt-rk.com petar.jovanovic@rt-rk.com)
+          L=$(rtrk torvalds/linux)
           echo "Linux ukupno: $L"
           LB="[![Linux commits](https://img.shields.io/badge/Linux_commits-$L-FCC624?style=for-the-badge&logo=linux)](https://github.com/torvalds/linux)"
           perl -0pi -e "s|<!--LINUX-->.*?<!--/LINUX-->|<!--LINUX-->\n$LB\n<!--/LINUX-->|s" profile/README.md
 
           # --- Xen ---
-          X=$(count xen-project/xen nikola.jelic@rt-rk.com)
+          X=$(rtrk xen-project/xen)
           echo "Xen ukupno: $X"
           XB="[![Xen commits](https://img.shields.io/badge/Xen_commits-$X-E31E24?style=for-the-badge&logo=xen)](https://github.com/xen-project/xen)"
           perl -0pi -e "s|<!--XEN-->.*?<!--/XEN-->|<!--XEN-->\n$XB\n<!--/XEN-->|s" profile/README.md
